@@ -2,12 +2,7 @@ from src.modeling.modules.model_setup import *
 from src.modeling.train_test_split import split
 
 # during feature selection
-excluded_features = [
-    "Mode_Week_Day_Mon_Tue_Wed",
-    "Mean_Amount_Per_Invoice",
-    "Country_FRANCE",
-    "Range_Quantity",
-]
+excluded_features = []
 
 if excluded_features:
     df = df.drop(columns=excluded_features)

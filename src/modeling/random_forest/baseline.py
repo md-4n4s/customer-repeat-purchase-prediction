@@ -8,11 +8,13 @@ from src.modeling.random_forest.model_setup import *
 
 if __name__ == "__main__":
 
-    model = create_model_pipeline(
-        RandomForestClassifier(n_estimators=100, random_state=42),
-        excluded_features,
-        right_skewed_features,
-        other_features,
+    model = RandomForestClassifier(
+        n_estimators=100,
+        max_depth=5,
+        bootstrap=True,
+        random_state=42,
+        n_jobs=-1,
+        max_features="sqrt",
     )
 
     report_cross_validation(
@@ -22,6 +24,8 @@ if __name__ == "__main__":
         features=excluded_features,
         model_name="Random Forest",
         store_path="experiments/results.csv",
+        scaling="None",
+        transformation="None",
     )
     report_original_features(
         selected_model=model,
@@ -32,4 +36,6 @@ if __name__ == "__main__":
         features=excluded_features,
         model_name="Random Forest",
         store_path="experiments/results.csv",
+        scaling="None",
+        transformation="None",
     )
