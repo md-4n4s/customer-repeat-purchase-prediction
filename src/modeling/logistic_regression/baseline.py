@@ -1,3 +1,5 @@
+from sklearn.linear_model import LogisticRegression
+
 from src.modeling.logistic_regression.model_setup import *
 from src.modeling.modules.baseline import (
     report_cross_validation,
@@ -5,6 +7,14 @@ from src.modeling.modules.baseline import (
 )
 
 if __name__ == "__main__":
+
+    model = create_model_pipeline(
+        LogisticRegression(max_iter=1000),
+        excluded_features,
+        right_skewed_features,
+        other_features,
+    )
+
     report_cross_validation(
         selected_model=model,
         X_train=X_train,
