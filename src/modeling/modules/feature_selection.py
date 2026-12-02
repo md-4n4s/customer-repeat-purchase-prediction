@@ -1,5 +1,6 @@
+from typing import Any
+
 import pandas as pd
-from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import precision_score, recall_score, f1_score, accuracy_score, roc_auc_score
 
 from src.modeling.experiment_tracker import save_experiment
@@ -7,6 +8,7 @@ from src.modeling.modules.model_setup import create_model_pipeline, right_skewed
 
 
 def try_features(
+    estimator: Any,
     excluded_features: list[str],
     X_train: pd.DataFrame,
     y_train: pd.Series,
@@ -26,7 +28,7 @@ def try_features(
         current_excluded = original_excluded + [feature]
 
         model = create_model_pipeline(
-            LogisticRegression(max_iter=1000),
+            estimator,
             current_excluded,
             right_skewed_features,
             other_features,
