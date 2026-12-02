@@ -37,12 +37,15 @@ def try_features(
 
         current_excluded = original_excluded + [feature]
 
-        model = create_model_pipeline(
-            estimator,
-            current_excluded,
-            right_skewed_features,
-            other_features,
-        )
+        if scaling != "None" and transformation != "None":
+            model = create_model_pipeline(
+                estimator,
+                current_excluded,
+                right_skewed_features,
+                other_features,
+            )
+        else:
+            model = estimator
 
         X_train_temp = X_train.drop(columns=current_excluded, errors="ignore")
         X_val_temp = X_val.drop(columns=current_excluded, errors="ignore")
