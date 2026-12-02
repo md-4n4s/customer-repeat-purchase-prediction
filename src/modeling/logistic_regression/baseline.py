@@ -21,6 +21,7 @@ if __name__ == "__main__":
         y_train=y_train,
         features=excluded_features,
         model_name="Logistic Regression",
+        store_path="logistic_regression/experiments/results.csv",
     )
     report_original_features(
         selected_model=model,
@@ -30,4 +31,5 @@ if __name__ == "__main__":
         y_val=y_val,
         features=excluded_features,
         model_name="Logistic Regression",
+        store_path="logistic_regression/experiments/results.csv",
     )

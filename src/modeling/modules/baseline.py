@@ -22,6 +22,7 @@ def report_cross_validation(
     model_name: str,
     scaling: str = "StandardScaler",
     transformation: str = "log1p",
+    store_path: str = "../../../reports/results.csv",
 ) -> None:
 
     cv_results = evaluate_cv(selected_model, X_train, y_train)
@@ -38,7 +39,7 @@ def report_cross_validation(
         "roc_auc": cv_results["roc_auc"],
     }
 
-    save_experiment(results)
+    save_experiment(results, store_path)
 
 
 def report_original_features(
@@ -52,6 +53,7 @@ def report_original_features(
     scaling: str = "StandardScaler",
     transformation: str = "log1p",
     roc_auc: bool = True,
+    store_path: str = "../../../reports/results.csv",
 ) -> None:
 
     selected_model.fit(X_train, y_train)
@@ -81,4 +83,4 @@ def report_original_features(
         "roc_auc": roc_auc_value,
     }
 
-    save_experiment(results)
+    save_experiment(results, store_path)
