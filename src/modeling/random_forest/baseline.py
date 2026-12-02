@@ -1,10 +1,10 @@
 from sklearn.ensemble import RandomForestClassifier
 
-from src.modeling.random_forest.model_setup import *
 from src.modeling.modules.baseline import (
     report_cross_validation,
-    report_original_features
+    report_original_features,
 )
+from src.modeling.random_forest.model_setup import *
 
 if __name__ == "__main__":
 

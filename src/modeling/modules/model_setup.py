@@ -37,29 +37,28 @@ def create_preprocessor(
 ) -> ColumnTransformer:
 
     transformation_features = [
-        col for col in transformation_features
-        if col not in excluded_features
+        col for col in transformation_features if col not in excluded_features
     ]
 
-    scaling_features = [
-        col for col in scaling_features
-        if col not in excluded_features
-    ]
+    scaling_features = [col for col in scaling_features if col not in excluded_features]
 
     return ColumnTransformer(
         transformers=[
             (
                 "log1p",
-                Pipeline([
-                    ("log1p", FunctionTransformer(np.log1p)),
-                    ("scaler", StandardScaler()),
-                ]),
+                Pipeline(
+                    [
+                        ("log1p", FunctionTransformer(np.log1p)),
+                        ("scaler", StandardScaler()),
+                    ]
+                ),
                 transformation_features,
             ),
             ("scaler", StandardScaler(), scaling_features),
         ],
         remainder="passthrough",
     )
+
 
 def create_model_pipeline(
     estimator: Any,
@@ -68,9 +67,13 @@ def create_model_pipeline(
     scaling_features: list[str],
 ) -> Pipeline:
 
-    preprocessor = create_preprocessor(excluded_features, transformation_features, scaling_features)
+    preprocessor = create_preprocessor(
+        excluded_features, transformation_features, scaling_features
+    )
 
-    return Pipeline([
-        ("preprocessor", preprocessor),
-        ("model", estimator),
-    ])
+    return Pipeline(
+        [
+            ("preprocessor", preprocessor),
+            ("model", estimator),
+        ]
+    )

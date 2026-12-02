@@ -1,5 +1,5 @@
-from src.modeling.train_test_split import split
 from src.modeling.modules.model_setup import *
+from src.modeling.train_test_split import split
 
 # during feature selection
 excluded_features = [

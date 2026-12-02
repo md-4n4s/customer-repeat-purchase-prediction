@@ -1,10 +1,10 @@
 from sklearn.svm import SVC
 
-from src.modeling.SVC.model_setup import *
 from src.modeling.modules.baseline import (
     report_cross_validation,
-    report_original_features
+    report_original_features,
 )
+from src.modeling.SVC.model_setup import *
 
 if __name__ == "__main__":
 

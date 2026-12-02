@@ -3,7 +3,7 @@ from sklearn.linear_model import LogisticRegression
 from src.modeling.logistic_regression.model_setup import *
 from src.modeling.modules.baseline import (
     report_cross_validation,
-    report_original_features
+    report_original_features,
 )
 
 if __name__ == "__main__":

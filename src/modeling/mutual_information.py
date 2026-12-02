@@ -13,4 +13,6 @@ feature_scores = pd.Series(scores, index=X_train.columns).sort_values(ascending=
 
 print(feature_scores)
 
-feature_scores.to_csv("../../reports/mutual_information_scores.csv", header=["MI_Score"])
+feature_scores.to_csv(
+    "../../reports/mutual_information_scores.csv", header=["MI_Score"]
+)

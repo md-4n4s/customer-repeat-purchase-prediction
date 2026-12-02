@@ -1,7 +1,7 @@
 from sklearn.ensemble import RandomForestClassifier
 
-from src.modeling.random_forest.model_setup import *
 from src.modeling.modules.feature_selection import try_features
+from src.modeling.random_forest.model_setup import *
 
 if __name__ == "__main__":
     try_features(
